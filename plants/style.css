@@ -2,3 +2,12 @@
 .scene{background:#f4f7ef;box-shadow:0 8px 28px #304b2520;border:1px solid #d5e2d1}.scene svg{filter:drop-shadow(0 1px 1px #263c2020)}.choices button{border:1px solid #c9d9c1;border-radius:16px;overflow:hidden;box-shadow:0 3px 9px #314b2210}.choices button svg{border-radius:10px}.cover{border:2px solid #b0d8de;background:linear-gradient(110deg,#ffffff88,transparent 30%,#bce8ed44 70%,#ffffff99);box-shadow:inset 5px 0 12px #fff9;border-radius:48% 48% 8% 8%}.waterflow{position:absolute;left:49%;bottom:13%;height:65%;width:2%;background:repeating-linear-gradient(0deg,transparent 0 15px,#58c8ff 15px 23px,transparent 23px 36px);background-size:100% 36px;animation:flow 1.2s linear infinite;pointer-events:none;opacity:.8}@keyframes flow{to{background-position:0 -36px}}.wet:after{content:'';width:20%;height:25%;background:radial-gradient(ellipse at 30% 30%,#b9ecff 0 3px,transparent 4px) 0 0/22px 30px;pointer-events:none}#game>button{background:#f3f8ef;box-shadow:0 2px 5px #203a2010}#calendar svg{border-radius:9px}
 
 .lab-art{padding:0!important;border:0!important;background:none!important;margin-bottom:10px;overflow:hidden}.lab-art svg,.onion-study img{display:block;width:100%;border-radius:12px}.steps b{font-size:20px}.onion-study{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.onion-study img{aspect-ratio:4/5;object-fit:cover}#calendar button span{display:block;padding:5px}#calendar button.done{border-color:#43864b}
+
+/* Controls may be used without dragging. */
+.plant-lab-status{margin:.75rem 0;font-weight:700;padding:.65rem 1rem;border-radius:12px;background:#edf5e9;overflow-wrap:anywhere}
+.lab-dual-labels{display:grid;grid-template-columns:repeat(2,1fr);text-align:center;gap:.5rem;padding:.65rem;font-weight:700}
+.scene.flower-lab,.scene.greenhouse-lab{touch-action:pan-y}
+.greenhouse-lab .cover{pointer-events:none}
+#game>button:focus-visible,#calendar button:focus-visible{outline:3px solid #275d91;outline-offset:2px}
+/* Long Ukrainian titles must not widen the two-column catalogue. */
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .tile{min-width:0;overflow-wrap:anywhere}}

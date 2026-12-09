@@ -1,1 +1,74 @@
-<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Як народжується звук?</title><link rel="stylesheet" href="style.css"><main><a href="index.html">← Усі дослідження</a><h1>05. Як народжується звук?</h1><div class="intro"><div><p>Лео натягнув гумки на коробку. Коли він торкнувся гумки, вона затремтіла. Буч почув різні звуки.</p><button onclick="document.querySelector('video').hidden=false;document.querySelector('video').load()">▶ Відео</button><a class="btn" href="05/story.pdf" target="_blank">Переглянути історію</a><a class="btn" href="05/story.pdf" download>Завантажити PDF</a><video hidden controls playsinline src="05/video.mp4" onerror="document.getElementById('vmsg').textContent='Відео ще готується'"></video><p id="vmsg"></p></div><img class="hero" src="05/hero.webp"></div><section><h2>1. Запитання</h2><p>Яка струна звучить вище?</p><h2>2. Передбачення</h2><p>Обери, що, на твою думку, станеться.</p><button class="predict" onclick="predict(this,0)">🎵 ⬆</button><button class="predict" onclick="predict(this,1)">🎵 ⬇</button></section><section class="lab"><h2>3. Експеримент</h2><canvas id="c" width="760" height="340"></canvas><div id="controls"></div><h2>4. Спостереження</h2><p id="result">Спробуй змінити умови.</p><button onclick="document.getElementById('con').hidden=false">🔎 Висновок</button><div id="con" hidden><h2>5. Висновок</h2><p>Звук виникає через коливання. За однакового натягу коротша струна коливається швидше і звучить вище.</p></div></section><section><h2>Зробимо разом з дорослими</h2><p>Досліди проводьте під наглядом дорослого. Дрібні предмети, кульки та речовини тримайте подалі від тварин і рота дитини.</p><div class="steps"><div><img src="05/step1.webp"><p>1. Візьміть коробку та гумки.</p></div><div><img src="05/step2.webp"><p>2. Натягніть гумку і обережно торкніться її.</p></div><div><img src="05/step3.webp"><p>3. Змінюйте довжину вільної частини гумки.</p></div></div></section><script>const mode=4;</script><script src="sim.js"></script></main></html>
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Як народжується звук?</title>
+<link rel="stylesheet" href="style.css?v=20261209">
+<main>
+<a href="index.html">← Усі дослідження</a>
+<h1>05. Як народжується звук?</h1>
+<div class="intro">
+<div>
+<p>Лео натягнув гумки на коробку. Коли він торкнувся гумки, вона затремтіла. Буч почув різні звуки.</p>
+<button onclick="document.querySelector('video').hidden=false;document.querySelector('video').load()">▶ Відео</button>
+<a class="btn" href="05/story.pdf" target="_blank">Переглянути історію</a>
+<a class="btn" href="05/story.pdf" download>Завантажити PDF</a>
+<video hidden controls playsinline preload="none" src="05/video.mp4" onerror="document.getElementById('vmsg').textContent='Відео не завантажилось. Можеш продовжити дослід нижче.'">
+</video>
+<p id="vmsg">
+</p>
+</div>
+<img class="hero" src="05/hero.webp" alt="">
+</div>
+<section>
+<h2>1. Запитання</h2>
+<p>Яка частина тієї самої струни дасть вищий звук?</p>
+<h2>2. Передбачення</h2>
+<p>Обери, що, на твою думку, станеться.</p>
+<div class="predictions">
+<button type="button" class="predict" aria-pressed="false" onclick="predict(this)">Довша частина</button>
+<button type="button" class="predict" aria-pressed="false" onclick="predict(this)">Коротша частина</button>
+</div>
+<p id="comparison" role="status">
+</p>
+</section>
+<section class="lab">
+<h2>3. Експеримент</h2>
+<p id="model-note" class="model-note">Довжину змінюємо, натяг і тип струни залишаємо однаковими. Рух струни показано сповільнено, а графік показує основне коливання за однаковий час.</p>
+<canvas id="c" width="760" height="420" role="img" aria-label="Вільна частина струни та графік моделі коливань" aria-describedby="model-note">
+</canvas>
+<div id="controls" aria-label="Керування моделлю">
+</div>
+<p id="readout" class="lab-readout">
+</p>
+<h2>4. Спостереження</h2>
+<p id="result" role="status">Спробуй змінити умови.</p>
+<button type="button" aria-controls="con" aria-expanded="false" onclick="const c=document.getElementById('con');c.hidden=!c.hidden;this.setAttribute('aria-expanded',String(!c.hidden))">🔎 Висновок</button>
+<div id="con" hidden>
+<h2>5. Висновок</h2>
+<p>Звук виникає через коливання. Якщо натяг і матеріал тієї самої струни не змінювати, її коротша вільна частина коливається швидше і звучить вище.</p>
+</div>
+</section>
+<section>
+<h2>Зробимо разом з дорослими</h2>
+<p>Досліди проводьте під наглядом дорослого. Дрібні предмети, кульки та речовини тримайте подалі від тварин і рота дитини.</p>
+<div class="steps">
+<div>
+<img src="05/step1.webp" alt="" loading="lazy">
+<p>1. Візьміть коробку та гумки.</p>
+</div>
+<div>
+<img src="05/step2.webp" alt="" loading="lazy">
+<p>2. Натягніть гумку і обережно торкніться її.</p>
+</div>
+<div>
+<img src="05/step3.webp" alt="" loading="lazy">
+<p>3. Змінюйте довжину вільної частини гумки.</p>
+</div>
+</div>
+</section>
+<script>const mode=4;</script>
+<script src="sim.js?v=20261209">
+</script>
+</main>
+</html>
